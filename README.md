@@ -22,11 +22,11 @@ HTML5, CSS3, JavaScript, SVG and Tailwind CSS (CDN), hosted on GitHub Pages
 
 ## Project files
 
-| File | Purpose |
-|---|---|
-| `index.html` | Page content |
-| `protfolie.css` | Styles |
-| `protfolie.js` | Skills, projects and animations |
+| File            | Purpose                         |
+| --------------- | ------------------------------- |
+| `index.html`    | Page content                    |
+| `protfolie.css` | Styles                          |
+| `protfolie.js`  | Skills, projects and animations |
 
 ## Run it locally
 

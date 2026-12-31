@@ -68,25 +68,38 @@ h3{margin:0 0 .4rem;font-weight:600;font-size:clamp(1.15rem,3vw,1.5rem);letter-s
   .logo{width:34px;height:34px;top:.4rem;left:.4rem}.logo svg{width:22px}
 }
 
-/* ---------- flying tag ---------- */
+/* ---------- flying tag (bird section) ---------- */
 .track{position:relative;overflow:hidden;padding:1.5rem 0;max-width:100%;margin-top:3rem}
 .flight{display:flex;align-items:center;width:max-content;will-change:transform}
-.tag{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.4rem .8rem 2rem;color:#fff;text-decoration:none;
-  background:linear-gradient(90deg,#0f3b2e,#1f7a5a 55%,#2aa37a);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22px 50%);border-radius:.4rem}
 .flight.rev{flex-direction:row-reverse}
-.flight.rev .tag{padding:.8rem 2rem .8rem 1.4rem;background:linear-gradient(270deg,#0f3b2e,#1f7a5a 55%,#2aa37a);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%)}
+
+/* leaf tag */
+.tag{display:flex;align-items:center;gap:.8rem;padding:1rem 2.2rem;color:#fff;text-decoration:none;
+  position:relative;isolation:isolate;border-radius:6px 70px 6px 70px;
+  background:linear-gradient(150deg,#1d5e2c,#3f9b3a 55%,#8cc63f);
+  box-shadow:inset 0 0 18px rgba(5,40,15,.45),0 8px 20px rgba(0,0,0,.35);
+  transform-origin:100% 50%;animation:leafSway 2.4s ease-in-out infinite alternate}
+.flight.rev .tag{border-radius:70px 6px 70px 6px;transform-origin:0 50%}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.22;
+  background:linear-gradient(to top right,transparent 49.3%,#eaffd0 49.6% 50.4%,transparent 50.7%),
+             repeating-linear-gradient(65deg,transparent 0 17px,#eaffd0 17px 18px)}
 .tag small{display:block;font-size:.72rem;color:#dcfce7;font-weight:600}
-.tag strong{display:block;font-size:1.15rem;font-weight:700;white-space:nowrap}
-.compass{display:grid;place-items:center;width:38px;height:38px;border:2px solid #dcfce7;border-radius:50%;color:#dcfce7;flex:none}
-.trail{width:clamp(22px,8vw,56px);border-top:3px dashed var(--accent);opacity:.85}
+.tag strong{display:block;font-size:1.15rem;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.compass{display:grid;place-items:center;width:38px;height:38px;flex:none;border:2px solid #f3ffd9;border-radius:50%;color:#f3ffd9;background:rgba(10,50,20,.35)}
+
+/* vine */
+.trail{width:clamp(22px,8vw,56px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C10 0 20 0 30 12S50 24 60 12' fill='none' stroke='%236fae3b' stroke-width='3'/%3E%3Cellipse cx='16' cy='6' rx='7' ry='3' fill='%238cc63f' transform='rotate(-35 16 6)'/%3E%3Cellipse cx='44' cy='18' rx='7' ry='3' fill='%238cc63f' transform='rotate(-35 44 18)'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* bird */
 .bird{flex:none;overflow:visible;width:92px;height:auto}
 .flight.rev .bird{transform:scaleX(-1)}
 .wing{transform-origin:44px 32px;animation:flap .45s ease-in-out infinite alternate}
 @keyframes flap{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes leafSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 
+/* small screens */
 @media(max-width:480px){
-  .tag{padding:.6rem 1rem .6rem 1.6rem;gap:.5rem}
-  .flight.rev .tag{padding:.6rem 1.6rem .6rem 1rem}
+  .tag{padding:.7rem 1.3rem;gap:.5rem}
   .tag small{display:none}
   .tag strong{font-size:1rem}
   .compass{width:30px;height:30px}.compass svg{width:18px;height:18px}
@@ -94,7 +107,7 @@ h3{margin:0 0 .4rem;font-weight:600;font-size:clamp(1.15rem,3vw,1.5rem);letter-s
 }
 @media(max-width:340px){.compass{display:none}.bird{width:48px}}
 @media(max-width:240px){.trail{display:none}.tag strong{font-size:.8rem}.bird{width:36px}}
-
+@media(prefers-reduced-motion:reduce){.tag{animation:none}}
 /* ---------- cards ---------- */
 .cards{display:grid;gap:1rem;grid-template-columns:1fr}
 @media(min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

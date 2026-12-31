@@ -110,22 +110,39 @@ const navObserver = new IntersectionObserver(entries => {
 }, {rootMargin: "-40% 0px -55% 0px"});
 pages.forEach(([id]) => navObserver.observe(document.getElementById(id)));
 
-// ---- Bird flying the tag side to side ----
+// ---- Bird flying across the screen ----
 const flight = document.getElementById("flight");
 const track = flight.parentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const speed = 60;          // chinna number = nemmadi, pedda number = fast
 let x = 0, dir = 1, last = performance.now();
+
+// bird daari ni screen antha width ki penchuthundi
+function fitTrack() {
+  track.style.maxWidth = "none";
+  track.style.marginLeft = "0";
+  track.style.marginLeft = `${-track.getBoundingClientRect().left}px`;
+  track.style.width = `${document.documentElement.clientWidth}px`;
+}
+
 function fly(now) {
   const dt = Math.min(now - last, 50) / 1000;
   last = now;
-  const max = Math.max(0, track.clientWidth - flight.offsetWidth);
-  x += dir * 80 * dt;                       // speed in pixels per second
+  const min = -flight.offsetWidth;     // edama vaipu screen bayata
+  const max = track.clientWidth;       // kudi vaipu screen bayata
+  x += dir * speed * dt;
   if (x >= max) { x = max; dir = -1; flight.classList.add("rev"); }
-  else if (x <= 0) { x = 0; dir = 1; flight.classList.remove("rev"); }
+  else if (x <= min) { x = min; dir = 1; flight.classList.remove("rev"); }
   flight.style.transform = `translate(${x}px, ${Math.sin(now / 450) * 6}px)`;
   requestAnimationFrame(fly);
 }
-if (!reduce) requestAnimationFrame(fly);
+
+if (!reduce) {
+  fitTrack();
+  x = -flight.offsetWidth;             // screen bayata nundi start
+  addEventListener("resize", fitTrack);
+  requestAnimationFrame(fly);
+}
 
 // ---- Background plants (ferns) ----
 function fern() {
@@ -138,4 +155,5 @@ function fern() {
   return `<svg viewBox="0 0 160 320" fill="currentColor" aria-hidden="true">
     <path d="M80 320C74 220 88 110 80 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${leaves}</svg>`;
 }
-document.querySelectorAll(".plant").forEach(p => p.innerHTML = fern());
+document.querySelectorAll(".plant").forEach(p => p.innerHTML = fern()); 
+
